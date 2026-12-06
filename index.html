@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AetherNode | Minecraft Server Hosting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+:root{--bg:#060812;--sf:#0d1120;--sf2:#12182b;--ln:#242e4c;--tx:#f7f8ff;--mu:#8d97b3;--pu:#8b5cf6;--pu2:#6d3ce7;--bl:#3b82f6;--cy:#34d5ff;--gr:#34d399;--ye:#fbbf24;--re:#fb7185;--ra:18px;--sh:0 24px 80px rgba(0,0,0,.36)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;color:var(--tx);background:radial-gradient(circle at 18% 8%,rgba(109,60,231,.18),transparent 30%),radial-gradient(circle at 82% 20%,rgba(59,130,246,.13),transparent 28%),var(--bg);font-family:Inter,sans-serif;min-height:100vh}
+button,input,select,textarea{font:inherit}a{color:inherit;text-decoration:none}-webkit-tap-highlight-color:transparent}
+h1,h2,h3,h4,p{margin-top:0}h1,h2,h3,.brand{font-family:"Space Grotesk",sans-serif}
+img,svg{display:block}.page{display:none}.page.active{display:block}
+.container{width:min(1160px,calc(100% - 40px));margin:auto}
+.muted{color:var(--mu)}.tiny{font-size:11px}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;color:#c7b7ff;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.12em}
+.eyebrow::before{content:"";width:22px;height:2px;background:linear-gradient(90deg,var(--pu),var(--cy));border-radius:9px}
+.announce{min-height:34px;display:flex;justify-content:center;align-items:center;padding:7px 20px;text-align:center;color:#cbd3e9;background:#090c16;border-bottom:1px solid rgba(255,255,255,.07);font-size:12px}
+.announce strong{color:var(--ye);margin-right:6px}
+.site-nav{position:sticky;z-index:40;top:0;height:70px;backdrop-filter:blur(20px);background:rgba(6,8,18,.82);border-bottom:1px solid rgba(255,255,255,.06)}
+.nav-inner{height:100%;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{display:flex;align-items:center;gap:10px;flex:none}
+.logo-mark{width:36px;height:36px;position:relative;border-radius:11px;background:linear-gradient(145deg,var(--cy),var(--bl) 48%,var(--pu));box-shadow:0 0 32px rgba(107,63,231,.5);transform:rotate(-4deg)}
+.logo-mark::before,.logo-mark::after{content:"";position:absolute;background:#fff;opacity:.92}
+.logo-mark::before{width:12px;height:12px;left:7px;top:7px}.logo-mark::after{width:9px;height:9px;right:6px;bottom:6px}
+.brand{font-weight:700;font-size:18px;letter-spacing:-.04em}.brand span{color:#9f7aea}
+.nav-links{display:flex;align-items:center;gap:26px}
+.nav-links a{color:#aeb7cf;font-size:14px;font-weight:500;transition:.2s}.nav-links a:hover{color:#fff}
+.nav-actions{display:flex;align-items:center;gap:10px}
+.mobile-toggle{display:none;border:0;color:#fff;background:transparent;padding:8px;cursor:pointer}
+.btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:1px solid transparent;border-radius:11px;color:#fff;background:transparent;font-weight:700;font-size:14px;cursor:pointer;transition:transform .18s,box-shadow .18s,background .18s}
+.btn:hover{transform:translateY(-2px)}.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.btn-primary{background:linear-gradient(135deg,var(--pu),var(--bl));box-shadow:0 14px 34px rgba(79,70,229,.28)}
+.btn-primary:not(:disabled):hover{box-shadow:0 18px 42px rgba(79,70,229,.42)}
+.btn-ghost{border-color:var(--ln);background:rgba(255,255,255,.025)}
+.btn-soft{color:#d8ceff;background:rgba(139,92,246,.11);border-color:rgba(139,92,246,.25)}
+.btn-danger{background:rgba(251,113,133,.1);border-color:rgba(251,113,133,.3);color:#ffadbb}
+.btn-sm{min-height:36px;padding:0 13px;font-size:12px}.btn-block{width:100%}
+.hero{min-height:calc(100vh - 104px);display:grid;grid-template-columns:.9fr 1.1fr;align-items:center;gap:60px;padding:50px 0 40px}
+.hero h1{max-width:650px;margin:16px 0;font-size:clamp(40px,5vw,70px);line-height:.98;letter-spacing:-.06em}
+.gradient-text{background:linear-gradient(100deg,#fff 8%,#a68aff 52%,#5bc8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-copy>p{color:#aeb7cf;max-width:600px;font-size:17px;line-height:1.7}
+.hero-actions{display:flex;gap:12px;margin:26px 0 18px}
+.proof-line{display:flex;align-items:center;gap:8px;color:#8994b0;font-size:12px}
+.proof-line svg{color:var(--gr)}
+.product-stage{position:relative;min-width:0}
+.product-stage::before{content:"";position:absolute;inset:12% 4%;background:linear-gradient(130deg,rgba(139,92,246,.4),rgba(59,130,246,.26));filter:blur(65px);border-radius:50%}
+.floating-cube{position:absolute;z-index:3;width:60px;height:60px;border-radius:16px;background:linear-gradient(145deg,rgba(255,255,255,.18),transparent 45%),linear-gradient(135deg,#1ec9ff,#6d3ce7);box-shadow:0 20px 45px rgba(0,0,0,.4);transform:rotate(12deg)}
+.floating-cube::before{content:"";position:absolute;width:22px;height:22px;left:11px;top:11px;border:5px solid rgba(255,255,255,.9)}
+.cube-one{top:-22px;right:-12px}.cube-two{width:40px;height:40px;left:-18px;bottom:38px;transform:rotate(-16deg);opacity:.85}
+.cube-two::before{width:14px;height:14px;left:7px;top:7px;border-width:3px}
+.app-window{position:relative;z-index:2;overflow:hidden;border:1px solid rgba(170,185,240,.19);border-radius:22px;background:#0b1020;box-shadow:var(--sh)}
+.window-bar{height:42px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;background:#0e1425;border-bottom:1px solid var(--ln)}
+.dots{display:flex;gap:6px}.dot{width:8px;height:8px;border-radius:50%;background:#34405e}
+.dot:nth-child(1){background:#fb7185}.dot:nth-child(2){background:#fbbf24}.dot:nth-child(3){background:#34d399}
+.prev-label{display:flex;align-items:center;gap:7px;color:#7f8aa9;font-size:10px;text-transform:uppercase;letter-spacing:.1em}
+.prev-layout{display:grid;grid-template-columns:138px 1fr;min-height:400px}
+.prev-side{padding:13px 9px;background:#0c1222;border-right:1px solid var(--ln)}
+.prev-server{display:flex;gap:9px;align-items:center;padding:9px;border-radius:10px;background:#151d32;margin-bottom:16px}
+.sglyph{width:26px;height:26px;border-radius:7px;display:grid;place-items:center;background:linear-gradient(135deg,var(--bl),var(--pu))}
+.sglyph svg{width:14px}
+.pnav{display:flex;align-items:center;gap:7px;height:32px;padding:0 8px;margin:2px 0;border-radius:8px;color:#7f8aa9;font-size:10px}
+.pnav svg{width:13px}.pnav.active{color:#fff;background:rgba(59,130,246,.15);border:1px solid rgba(59,130,246,.24)}
+.prev-main{min-width:0;padding:14px}
+.prev-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.status{display:inline-flex;align-items:center;gap:5px;border-radius:99px;padding:4px 9px;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.status::before{content:"";width:6px;height:6px;border-radius:50%}
+.s-neutral{color:#c3cadc;background:#1a2134;border:1px solid #2a3552}.s-neutral::before{background:#76819e}
+.s-online{color:#a7f3d0;background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.24)}.s-online::before{background:var(--gr);box-shadow:0 0 8px var(--gr)}
+.con-prev{height:185px;padding:12px;overflow:hidden;border:1px solid #26314e;border-radius:11px;color:#8f9ab6;background:#080b12;font:9px/1.7 monospace}
+.con-prev .ci{color:#68b8ff}.con-prev .cw{color:#fbbf24}.con-prev .cr{color:#8be7bd}
+.prev-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.prev-metric{padding:10px;border:1px solid #222c47;background:#10172a;border-radius:9px}
+.prev-metric small{display:block;color:#6f7b9b;font-size:8px;text-transform:uppercase}
+.prev-metric strong{display:block;margin-top:6px;font-size:11px}
+.skel{height:4px;margin-top:7px;background:#222c45;border-radius:9px}
+.stack-strip{border-block:1px solid rgba(255,255,255,.07);background:rgba(10,13,25,.72)}
+.stack-row{min-height:78px;display:flex;justify-content:space-between;align-items:center;gap:24px}
+.stack-intro{color:#6f7b98;font-size:11px;text-transform:uppercase;letter-spacing:.12em}
+.stack-list{display:flex;align-items:center;gap:34px;color:#aeb7ce}
+.stack-item{display:flex;align-items:center;gap:9px;font-family:"Space Grotesk";font-size:14px;font-weight:700}
+.stack-icon{width:10px;height:10px;border-radius:3px;background:linear-gradient(135deg,var(--cy),var(--pu));box-shadow:0 0 14px rgba(59,130,246,.5)}
+.section{padding:100px 0}
+.sh{max-width:700px;margin-bottom:38px}.sh.center{text-align:center;margin-inline:auto}
+.sh h2{margin:12px 0;font-size:clamp(30px,4vw,48px);letter-spacing:-.05em;line-height:1.05}
+.sh p{color:var(--mu);line-height:1.7}
+.bento{display:grid;grid-template-columns:1.15fr .85fr .85fr;gap:14px}
+.card{border:1px solid rgba(155,174,230,.14);border-radius:var(--ra);background:linear-gradient(145deg,rgba(18,24,43,.9),rgba(11,15,28,.94));box-shadow:0 16px 45px rgba(0,0,0,.13)}
+.fc{min-height:250px;padding:26px;overflow:hidden;position:relative}
+.fc.large{grid-row:span 2;min-height:510px}
+.ficon{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;color:#c7b7ff;background:rgba(139,92,246,.12);border:1px solid rgba(139,92,246,.24)}
+.ficon svg{width:20px}
+.fc h3{margin:22px 0 9px;font-size:19px}.fc p{color:#8f9ab6;font-size:14px;line-height:1.65}
+.mini-con{position:absolute;left:23px;right:23px;bottom:23px;height:215px;padding:15px;background:#070a11;border:1px solid #25304c;border-radius:13px;color:#7985a3;font:10px/1.75 monospace;transform:perspective(600px) rotateX(3deg)}
+.mini-con .mb{color:#6cbcff}.mini-con .mp{color:#b296ff}.mini-con .mg{color:#6ee7b7}
+.mini-con-in{position:absolute;left:11px;right:11px;bottom:11px;height:32px;padding:8px 10px;border-radius:7px;background:#11182a;color:#626e8d;font-size:9px}
+.mod-grid{display:flex;gap:7px;position:absolute;bottom:22px;left:22px;right:22px}
+.mod-tile{flex:1;min-width:0;height:58px;border-radius:10px;padding:9px;background:#10182a;border:1px solid #24304d;color:#aeb9d3;font-size:9px}
+.mod-logo{width:18px;height:18px;border-radius:5px;margin-bottom:5px;background:linear-gradient(135deg,#47d16c,#188a45)}
+.mod-tile:nth-child(2) .mod-logo{background:linear-gradient(135deg,#f6a62b,#e34e32)}
+.mod-tile:nth-child(3) .mod-logo{background:linear-gradient(135deg,#4ba3ff,#7655eb)}
+.file-tree{margin-top:22px;font:11px/2 monospace;color:#8c98b6}.file-tree span{color:#72b7ff}
+.arch{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;align-items:center}
+.anode{position:relative;padding:21px 10px;min-height:120px;text-align:center;border-radius:14px;border:1px solid var(--ln);background:#0e1425}
+.anode:not(:last-child)::after{content:"";position:absolute;top:50%;right:-11px;width:11px;height:1px;background:linear-gradient(90deg,var(--pu),var(--bl));z-index:2}
+.aicon{width:32px;height:32px;margin:0 auto 11px;border-radius:9px;display:grid;place-items:center;color:#c6b6ff;background:rgba(139,92,246,.12)}
+.aicon svg{width:16px}.anode strong{font-size:11px}.anode small{display:block;color:#697694;font-size:9px;margin-top:6px;line-height:1.5}
+.arch-note{margin-top:17px;padding:12px 15px;border-radius:10px;color:#adb7ce;background:rgba(59,130,246,.07);border:1px solid rgba(59,130,246,.16);font-size:12px}
+.mkt-layout{display:grid;grid-template-columns:.9fr 1.1fr;gap:44px;align-items:center}
+.mkt-pts{display:grid;gap:11px;margin-top:24px}
+.mkt-pt{display:flex;gap:12px;color:#aeb7cf;font-size:13px;line-height:1.6}
+.check{width:20px;height:20px;flex:none;border-radius:50%;display:grid;place-items:center;color:var(--gr);background:rgba(52,211,153,.09);border:1px solid rgba(52,211,153,.22);font-size:11px}
+.mkt-win{padding:15px}
+.mkt-search{height:39px;padding:0 12px;display:flex;align-items:center;gap:8px;border-radius:9px;border:1px solid var(--ln);background:#0a0f1d;color:#626f8d;font-size:11px}
+.mkt-search svg{width:14px}
+.mkt-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:11px}
+.mkt-card{padding:14px;border:1px solid #222d49;background:#0d1425;border-radius:11px}
+.mkt-top{display:flex;align-items:center;gap:9px}
+.plogo{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;font-family:"Space Grotesk";font-size:11px;font-weight:700;background:linear-gradient(135deg,#1dca66,#157744)}
+.mkt-card:nth-child(2) .plogo{background:linear-gradient(135deg,#a981ff,#5637d7)}
+.mkt-card:nth-child(3) .plogo{background:linear-gradient(135deg,#4ea7ff,#235dc3)}
+.mkt-card:nth-child(4) .plogo{background:linear-gradient(135deg,#ffb04a,#d84c27)}
+.mkt-card h4{font-size:11px;margin:0 0 3px}.mkt-card p{color:#6f7b99;font-size:9px;margin:0}
+.tag-row{display:flex;gap:5px;margin-top:11px}.tag{font-size:8px;color:#9da9c4;padding:3px 6px;border-radius:5px;background:#182138}
+.plan-wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:34px;align-items:center}
+.plan-copy h2{font-size:42px;letter-spacing:-.05em;margin:11px 0}.plan-copy p{color:var(--mu);line-height:1.7}
+.plan-card{padding:28px;border-color:rgba(139,92,246,.35);background:radial-gradient(circle at 100% 0%,rgba(59,130,246,.18),transparent 35%),linear-gradient(145deg,#151b31,#0c1120);box-shadow:0 26px 70px rgba(60,40,150,.2)}
+.plan-top{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--ln);padding-bottom:20px}
+.plan-top h3{font-size:24px;margin:0}.plan-top p{margin:4px 0 0;color:var(--mu);font-size:12px}
+.price{font-family:"Space Grotesk";font-size:34px;font-weight:700}.price small{font:12px Inter;color:var(--mu)}
+.res-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:20px 0}
+.res{padding:14px 9px;border-radius:10px;background:#0c1221;border:1px solid #26304a;text-align:center}
+.res strong{display:block;font-family:"Space Grotesk";font-size:17px}.res span{display:block;color:#717d9c;font-size:9px;margin-top:5px;text-transform:uppercase}
+.cap-warn{display:flex;gap:10px;padding:12px;border-radius:9px;margin-top:13px;color:#e4c67d;background:rgba(251,191,36,.07);border:1px solid rgba(251,191,36,.18);font-size:11px;line-height:1.5}
+.cap-warn svg{width:17px;flex:none}
+.sw-list{display:flex;flex-wrap:wrap;gap:7px;margin-top:17px}
+.sw-pill{padding:6px 10px;border-radius:8px;color:#b2bdd7;background:#11192b;border:1px solid #25304a;font-size:10px}
+.faq-wrap{max-width:820px;margin:auto}.faq{border-top:1px solid var(--ln)}
+.faq-item{border-bottom:1px solid var(--ln)}
+.faq-btn{width:100%;padding:21px 0;display:flex;justify-content:space-between;align-items:center;gap:18px;color:#fff;text-align:left;border:0;background:none;cursor:pointer;font-weight:700;font-size:15px}
+.faq-btn svg{width:17px;transition:.2s}
+.faq-ans{max-height:0;overflow:hidden;color:#8f9ab6;font-size:14px;line-height:1.7;transition:max-height .25s}
+.faq-ans p{padding:0 0 20px;margin:0}
+.faq-item.open .faq-ans{max-height:160px}.faq-item.open .faq-btn svg{transform:rotate(45deg)}
+.cta-band{position:relative;overflow:hidden;text-align:center;padding:65px 28px;border:1px solid rgba(139,92,246,.28);border-radius:24px;background:radial-gradient(circle at 15% 100%,rgba(59,130,246,.24),transparent 40%),radial-gradient(circle at 85% 0%,rgba(139,92,246,.28),transparent 40%),#10162a}
+.cta-band h2{font-size:clamp(29px,4vw,46px);letter-spacing:-.05em;margin-bottom:11px}.cta-band p{color:#9ea8c2;margin-bottom:23px}
+.cta-actions{display:flex;justify-content:center;gap:10px}
+.footer{padding:60px 0 22px;border-top:1px solid rgba(255,255,255,.07);background:#070a13}
+.footer-grid{display:grid;grid-template-columns:1.7fr repeat(3,1fr);gap:46px}
+.footer-copy{max-width:290px;color:#75819e;font-size:12px;line-height:1.7;margin-top:13px}
+.footer h4{font:700 12px "Space Grotesk";margin-bottom:14px}
+.footer-links{display:grid;gap:10px;color:#818da9;font-size:12px}.footer-links a:hover{color:#fff}
+.footer-bottom{display:flex;justify-content:space-between;gap:18px;margin-top:46px;padding-top:18px;border-top:1px solid #181f31;color:#58637d;font-size:10px}
+.auth-page{min-height:calc(100vh - 104px);display:grid;grid-template-columns:1fr 1fr}
+.auth-art{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:60px;background:radial-gradient(circle at 25% 20%,rgba(59,130,246,.24),transparent 28%),radial-gradient(circle at 75% 55%,rgba(139,92,246,.25),transparent 35%),#0a0e1b;border-right:1px solid var(--ln)}
+.auth-art::before{content:"";position:absolute;width:360px;height:360px;top:9%;left:50%;transform:translateX(-50%) rotate(35deg);border:1px solid rgba(139,92,246,.3);border-radius:80px;box-shadow:0 0 0 44px rgba(139,92,246,.035),0 0 0 88px rgba(59,130,246,.025)}
+.auth-cube{position:absolute;top:25%;left:50%;width:135px;height:135px;transform:translateX(-50%) rotate(12deg);border-radius:28px;background:linear-gradient(145deg,#38c8ff,#4f75ed 45%,#7c3aed);box-shadow:0 40px 100px rgba(39,77,190,.4)}
+.auth-cube::before{content:"";position:absolute;inset:25px;border:10px solid rgba(255,255,255,.88)}
+.auth-art-copy{position:relative;z-index:2;max-width:480px}
+.auth-art h2{font-size:40px;line-height:1.08;letter-spacing:-.05em}.auth-art p{color:#9da7c1;line-height:1.7}
+.auth-side{display:grid;place-items:center;padding:44px 22px}
+.auth-box{width:min(420px,100%)}
+.auth-box h1{font-size:32px;letter-spacing:-.05em;margin-bottom:7px}
+.auth-box>.muted{font-size:14px;margin-bottom:26px}
+.field{margin-bottom:14px}.field label{display:block;margin-bottom:6px;color:#c8cede;font-size:11px;font-weight:700}
+.input{width:100%;height:48px;padding:0 13px;color:#fff;background:#0d1322;border:1px solid #27314d;border-radius:10px;outline:none;transition:.2s}
+.input:focus{border-color:var(--pu);box-shadow:0 0 0 3px rgba(139,92,246,.11)}
+select.input{appearance:none}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.form-line{display:flex;align-items:center;justify-content:space-between;margin:5px 0 16px;font-size:11px}
+.checkbox{display:flex;gap:7px;align-items:center;color:#929db8}.checkbox input{accent-color:var(--pu)}
+.text-link{color:#a98bff;font-weight:600}
+.auth-switch{text-align:center;color:#7e89a6;font-size:12px;margin-top:18px}
+.form-msg{display:none;margin-top:12px;padding:11px;border-radius:9px;color:#add8ff;background:rgba(59,130,246,.08);border:1px solid rgba(59,130,246,.2);font-size:11px;line-height:1.5}
+.form-msg.show{display:block}
+.pw-meter{height:4px;background:#1d263d;border-radius:4px;margin-top:6px;overflow:hidden}
+.pw-meter span{display:block;width:0;height:100%;background:var(--re);transition:.2s}
+.legal{color:#626e8a;font-size:10px;line-height:1.6;margin:13px 0}
+.app-shell{min-height:100vh;display:grid;grid-template-columns:230px 1fr;background:#080b14}
+.app-sidebar{position:sticky;top:0;height:100vh;padding:19px 12px;background:#0c1120;border-right:1px solid #1e2841;display:flex;flex-direction:column}
+.side-brand{padding:0 9px 22px;border-bottom:1px solid #1d263b}
+.side-label{padding:22px 10px 7px;color:#56627f;font-size:9px;text-transform:uppercase;letter-spacing:.13em;font-weight:700}
+.side-nav{display:grid;gap:3px}
+.side-nav a,.ptab{height:40px;padding:0 11px;display:flex;align-items:center;gap:10px;color:#8390ad;background:none;border:1px solid transparent;border-radius:9px;font-size:12px;cursor:pointer;text-align:left;width:100%}
+.side-nav svg,.ptab svg{width:16px}
+.side-nav a.active,.side-nav a:hover,.ptab.active,.ptab:hover{color:#eaf0ff;background:rgba(59,130,246,.1);border-color:rgba(59,130,246,.18)}
+.side-user{margin-top:auto;padding:12px;border:1px solid #232d46;background:#101629;border-radius:11px}
+.user-row{display:flex;align-items:center;gap:9px}
+.avatar{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--bl),var(--pu));font-weight:700;font-size:12px}
+.side-user strong{display:block;font-size:11px}.side-user small{color:#65718e;font-size:9px}
+.app-content{min-width:0}
+.app-topbar{height:68px;padding:0 26px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #1d263c;background:rgba(10,14,25,.94)}
+.app-title h1{font-size:17px;margin:0}.app-title p{font-size:9px;color:#65718e;margin:3px 0 0}
+.app-actions{display:flex;align-items:center;gap:8px}
+.icon-btn{width:38px;height:38px;border-radius:9px;display:grid;place-items:center;color:#9aa5bf;background:#101729;border:1px solid #25304a;cursor:pointer}
+.icon-btn svg{width:16px}
+.app-main{padding:24px;max-width:1500px;margin:auto}
+.notice{display:flex;align-items:flex-start;justify-content:space-between;gap:22px;padding:14px 15px;margin-bottom:20px;border:1px solid rgba(251,191,36,.22);border-radius:11px;background:rgba(251,191,36,.06)}
+.notice-copy{display:flex;gap:11px;color:#d9c57f;font-size:11px;line-height:1.6}
+.notice-copy svg{width:18px;flex:none}.notice strong{display:block;color:#f3df99;margin-bottom:2px}
+.db-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:17px}
+.db-heading h2{font-size:24px;margin-bottom:4px}.db-heading p{color:#74809d;font-size:11px;margin:0}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-bottom:16px}
+.stat-card{padding:16px;border:1px solid #202b46;background:#0e1425;border-radius:13px}
+.stat-top{display:flex;justify-content:space-between;align-items:center}
+.stat-card span{color:#737f9c;font-size:9px;text-transform:uppercase;letter-spacing:.08em}
+.stat-card svg{width:16px;color:#7282a7}
+.stat-card strong{display:block;margin:16px 0 3px;font:700 20px "Space Grotesk"}
+.stat-card small{color:#586681;font-size:9px}
+.db-grid{display:grid;grid-template-columns:1.4fr .8fr;gap:14px}
+.dash-card{padding:19px;border:1px solid #202a44;background:#0d1322;border-radius:14px}
+.dc-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.dc-head h3{font-size:14px;margin:0}
+.empty-state{min-height:250px;display:grid;place-items:center;text-align:center;border:1px dashed #28334f;border-radius:11px;background:#0b101d;padding:28px}
+.e-icon{width:52px;height:52px;margin:auto;border-radius:14px;display:grid;place-items:center;color:#8d73e7;background:rgba(139,92,246,.08);border:1px solid rgba(139,92,246,.18)}
+.e-icon svg{width:24px}
+.empty-state h4{font-size:14px;margin:14px 0 6px}
+.empty-state p{max-width:290px;margin:0 auto 15px;color:#65718d;font-size:10px;line-height:1.6}
+.act-list{display:grid}
+.act-item{display:flex;gap:10px;padding:13px 0;border-bottom:1px solid #1b2439}
+.act-item:last-child{border:0}
+.act-dot{width:8px;height:8px;margin-top:3px;border-radius:50%;background:#38435d;flex:none}
+.act-item strong{display:block;font-size:10px}
+.act-item p{color:#5d6987;font-size:9px;margin:3px 0 0;line-height:1.5}
+.panel-layout{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:14px}
+.pview{display:none}.pview.active{display:block}
+.srv-summary{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:14px;padding:16px;border:1px solid #202a43;background:#0d1322;border-radius:14px}
+.srv-id{display:flex;align-items:center;gap:12px}
+.srv-icon{width:43px;height:43px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--bl),var(--pu))}
+.srv-icon svg{width:21px}
+.srv-id h2{font-size:16px;margin:0 0 4px}.srv-id p{color:#65718d;font-size:9px;margin:0}
+.srv-ctrl{display:flex;gap:6px}
+.con-card{padding:0;overflow:hidden}
+.card-bar{min-height:49px;padding:0 15px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #212b43}
+.card-bar h3{font-size:12px;margin:0}
+.console{height:410px;padding:16px;overflow:auto;background:#070a10;color:#8b96b2;font:11px/1.75 monospace}
+.console .cs{color:#6faaff}.console .cw2{color:#efc35b}.console .cg{color:#68dda9}
+.con-in{display:flex;gap:8px;padding:11px;border-top:1px solid #202a42;background:#0c1220}
+.con-in .input{height:40px;font:11px monospace}
+.tele{display:grid;gap:12px}
+.tele-card{padding:15px;border:1px solid #202a43;background:#0d1322;border-radius:13px}
+.tele-card h3{font-size:12px;margin-bottom:13px}
+.tele-row{display:flex;justify-content:space-between;margin:10px 0;font-size:10px}
+.tele-row span{color:#6f7b98}.tele-row strong{color:#adb7cd}
+.meter{height:5px;background:#1b243a;border-radius:9px;overflow:hidden;margin-top:4px}
+.meter span{display:block;width:0;height:100%;background:linear-gradient(90deg,var(--bl),var(--pu))}
+.addr-box{padding:12px;border-radius:9px;background:#0a101c;border:1px solid #222d46}
+.addr-box small{display:block;color:#5d6986;font-size:8px;text-transform:uppercase;margin-bottom:6px}
+.addr-box code{color:#9ca7c0;font-size:9px}
+.empty-chart{position:relative;height:250px;border-radius:10px;overflow:hidden;background:linear-gradient(#172037 1px,transparent 1px),linear-gradient(90deg,#172037 1px,transparent 1px),#0a0f1b;background-size:100% 50px,68px 100%}
+.empty-chart-msg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;background:rgba(8,12,21,.55);color:#73809c;font-size:11px}
+.file-toolbar,.mkt-toolbar{display:flex;align-items:center;justify-content:space-between;gap:9px;margin-bottom:12px}
+.breadcrumb{display:flex;gap:6px;color:#8390ad;font-size:10px}
+.file-table{width:100%;border-collapse:collapse;font-size:10px}
+.file-table th{text-align:left;padding:11px;color:#5f6b87;border-bottom:1px solid #202a42}
+.file-table td{padding:13px 11px;border-bottom:1px solid #1a2337;color:#8995b0}
+.fname{display:flex;align-items:center;gap:9px;color:#bac3d8}.fname svg{width:15px;color:#729fe5}
+.pf{display:grid;grid-template-columns:1fr 1fr;gap:13px}.pf .field{margin:0}.pf .wide{grid-column:1/-1}
+.sn{margin-top:14px;padding:12px;border-radius:9px;color:#8090ad;background:#0b111f;border:1px solid #222d46;font-size:10px}
+.mkt-panel-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.proj-card{padding:14px;border:1px solid #202b45;background:#0d1424;border-radius:12px}
+.proj-card.hidden{display:none}
+.proj-head{display:flex;align-items:center;gap:9px}
+.proj-card h4{font-size:11px;margin:0 0 3px}.proj-card p{color:#687590;font-size:9px;line-height:1.5}
+.proj-meta{display:flex;gap:5px;flex-wrap:wrap;margin:11px 0}
+.proj-card .btn{width:100%}
+.bk-slots{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.bk-slot{min-height:165px;display:grid;place-items:center;text-align:center;border:1px dashed #2a3551;border-radius:12px;background:#0b101d}
+.bk-slot h4{font-size:12px;margin:9px 0 5px}.bk-slot p{color:#5f6b87;font-size:9px}
+.st-list{display:grid;gap:9px}
+.st-row{padding:13px;border:1px solid #202a43;background:#0b111e;border-radius:9px}
+.st-row small{display:block;color:#5e6b88;font-size:8px;text-transform:uppercase;margin-bottom:6px}
+.st-row code{color:#9ba7c2;font-size:10px;word-break:break-word}
+.modal-bg{position:fixed;inset:0;z-index:100;display:none;place-items:center;padding:18px;background:rgba(2,4,10,.84);backdrop-filter:blur(8px)}
+.modal-bg.open{display:grid}
+.modal{width:min(600px,100%);max-height:90vh;overflow:auto;border:1px solid #2b3652;border-radius:19px;background:#0d1322;box-shadow:var(--sh)}
+.modal-head{display:flex;align-items:center;justify-content:space-between;padding:19px 21px;border-bottom:1px solid #232d45}
+.modal-head h2{font-size:16px;margin:0}
+.close-btn{border:0;background:none;color:#8692ad;cursor:pointer}.close-btn svg{width:19px}
+.modal-body{padding:21px}
+.stepper{display:flex;align-items:center;margin-bottom:22px}
+.sdot{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#687590;background:#161e32;border:1px solid #2a3550;font-size:9px;font-weight:700}
+.sdot.active{color:#fff;background:var(--pu);border-color:var(--pu)}.sline{height:1px;flex:1;background:#28324a}
+.wstep{display:none}.wstep.active{display:block}
+.wstep h3{font-size:18px;margin-bottom:7px}.wstep>p{color:#74809c;font-size:11px;line-height:1.5}
+.sw-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.sw-opt input{position:absolute;opacity:0;pointer-events:none}
+.sw-opt label{display:block;padding:13px;border:1px solid #26314b;border-radius:10px;background:#101729;cursor:pointer}
+.sw-opt strong{display:block;font-size:11px}.sw-opt small{display:block;color:#65718d;font-size:8px;margin-top:4px}
+.sw-opt input:checked+label{border-color:var(--pu);box-shadow:0 0 0 2px rgba(139,92,246,.12);background:rgba(139,92,246,.08)}
+.wr-list{display:grid;gap:7px;margin-top:14px}
+.wr-row{display:flex;justify-content:space-between;padding:11px;border-radius:8px;background:#0a101d;border:1px solid #222d45;font-size:10px}
+.wr-row span{color:#6d7995}
+.modal-foot{display:flex;justify-content:space-between;gap:9px;padding:16px 21px;border-top:1px solid #232d45}
+.prep-msg{display:none;padding:14px;border-radius:10px;color:#e7cf87;background:rgba(251,191,36,.07);border:1px solid rgba(251,191,36,.22);font-size:11px;line-height:1.6;margin-top:14px}
+.prep-msg.show{display:block}
+.toast{position:fixed;z-index:150;right:20px;bottom:20px;max-width:330px;padding:12px 14px;border-radius:10px;color:#c9d4ec;background:#131b2e;border:1px solid #2a3653;box-shadow:0 18px 45px rgba(0,0,0,.35);font-size:11px;opacity:0;pointer-events:none;transform:translateY(11px);transition:.2s}
+.toast.show{opacity:1;transform:none}
+@media(max-width:1050px){
+  .hero{grid-template-columns:1fr;gap:50px;padding-top:65px}
+  .hero-copy{text-align:center}.hero-copy>p{margin-inline:auto}
+  .hero-actions,.proof-line{justify-content:center}
+  .product-stage{width:min(680px,100%);margin:auto}
+  .bento{grid-template-columns:1fr 1fr}
+  .fc.large{grid-row:auto;grid-column:span 2;min-height:450px}
+  .arch{grid-template-columns:repeat(3,1fr)}.anode:nth-child(3)::after{display:none}
+  .mkt-layout,.plan-wrap{grid-template-columns:1fr}
+  .app-shell{grid-template-columns:195px 1fr}
+  .panel-layout{grid-template-columns:1fr}
+  .tele{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:800px){
+  .nav-links,.nav-actions .nav-login{display:none}
+  .mobile-toggle{display:block}
+  .site-nav.mopen{height:auto}
+  .site-nav.mopen .nav-inner{flex-wrap:wrap;padding-block:14px}
+  .site-nav.mopen .nav-links{display:grid;order:3;width:100%;gap:0;padding-top:9px;border-top:1px solid var(--ln)}
+  .site-nav.mopen .nav-links a{padding:12px 4px}
+  .stack-row{align-items:flex-start;flex-direction:column;padding:20px 0}
+  .stack-list{width:100%;justify-content:space-between;gap:9px;flex-wrap:wrap}
+  .arch{grid-template-columns:repeat(2,1fr)}.anode:nth-child(3)::after{display:block}.anode:nth-child(even)::after{display:none}
+  .auth-page{grid-template-columns:1fr}.auth-art{display:none}
+  .app-shell{display:block}
+  .app-sidebar{position:static;height:auto;padding:10px}
+  .app-sidebar .side-brand,.side-label,.side-user{display:none}
+  .side-nav{display:flex;overflow:auto;padding-bottom:2px}
+  .side-nav a,.ptab{flex:none;height:36px}
+  .app-topbar{padding:0 14px}
+  .app-main{padding:14px}
+  .stat-grid{grid-template-columns:1fr 1fr}
+  .db-grid{grid-template-columns:1fr}
+  .mkt-panel-grid{grid-template-columns:1fr 1fr}
+  .tele{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+  .site-nav{height:60px}.nav-actions .btn-primary{display:none}
+  .hero{min-height:auto;padding:52px 0 36px}.hero h1{font-size:38px}.hero-copy>p{font-size:14px}
+  .hero-actions{flex-direction:column}.hero-actions .btn{width:100%}
+  .prev-layout{grid-template-columns:1fr;min-height:320px}.prev-side{display:none}
+  .floating-cube{display:none}
+  .section{padding:68px 0}
+  .bento{grid-template-columns:1fr}.fc.large{grid-column:auto;min-height:450px}
+  .arch{grid-template-columns:1fr}.anode::after{display:none!important}
+  .mkt-cards{grid-template-columns:1fr}
+  .res-grid{grid-template-columns:1fr 1fr}
+  .plan-card{padding:19px}
+  .cta-actions{flex-direction:column}
+  .footer-grid{grid-template-columns:1fr 1fr}.footer-grid>div:first-child{grid-column:1/-1}
+  .footer-bottom{flex-direction:column}
+  .pf,.field-row{grid-template-columns:1fr}.pf .wide{grid-column:auto}
+  .auth-side{padding:38px 16px}
+  .stat-grid{grid-template-columns:1fr}
+  .db-heading,.srv-summary{align-items:flex-start;flex-direction:column}
+  .srv-ctrl{width:100%;overflow:auto}.srv-ctrl .btn{flex:none}
+  .mkt-panel-grid,.bk-slots{grid-template-columns:1fr}
+  .file-toolbar,.mkt-toolbar{align-items:stretch;flex-direction:column}
+  .sw-opts{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="announce"><strong>PHASE 1 FRONTEND</strong>No live infrastructure. All stats are placeholders until Wings connects.</div>
+
+<nav class="site-nav" id="siteNav">
+  <div class="container nav-inner">
+    <a class="logo" href="#page:Home"><span class="logo-mark"></span><span class="brand">Aether<span>Node</span></span></a>
+    <div class="nav-links">
+      <a href="#" data-hs="features">Features</a>
+      <a href="#" data-hs="marketplace">Modrinth</a>
+      <a href="#" data-hs="plan">Free plan</a>
+      <a href="#page:Panel">Panel preview</a>
+      <a href="#" data-hs="faq">FAQ</a>
+    </div>
+    <div class="nav-actions">
+      <a class="btn btn-ghost nav-login" href="#page:Login">Sign in</a>
+      <a class="btn btn-primary" href="#page:Register">Create account</a>
+      <button class="mobile-toggle" id="mobToggle" aria-label="Open menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" width="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- HOME -->
+<main class="page active" data-page="Home">
+  <section class="container hero">
+    <div class="hero-copy">
+      <span class="eyebrow">Hosting built around real servers</span>
+      <h1>Your world. Your rules. <span class="gradient-text">One serious panel.</span></h1>
+      <p>Create Paper, Fabric, Forge or Vanilla Minecraft servers. Manage every file and install Modrinth projects from one responsive control panel.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#page:Register">Create your server <svg viewBox="0 0 24 24" width="16" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></a>
+        <a class="btn btn-ghost" href="#page:Panel">Explore the panel</a>
+      </div>
+      <div class="proof-line">
+        <svg viewBox="0 0 24 24" width="15" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg>
+        Capacity checked before allocation · Real process output · Measured performance
+      </div>
+    </div>
+    <div class="product-stage">
+      <span class="floating-cube cube-one"></span>
+      <span class="floating-cube cube-two"></span>
+      <div class="app-window">
+        <div class="window-bar">
+          <div class="dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+          <div class="prev-label"><svg viewBox="0 0 24 24" width="12" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/></svg>Panel preview</div>
+        </div>
+        <div class="prev-layout">
+          <aside class="prev-side">
+            <div class="prev-server">
+              <span class="sglyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14"><rect x="4" y="4" width="16" height="6" rx="2"/><rect x="4" y="14" width="16" height="6" rx="2"/></svg></span>
+              <div><strong style="display:block;font-size:9px">My server</strong><small style="font-size:7px;color:#64708d">Not provisioned</small></div>
+            </div>
+            <div class="pnav active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m4 17 6-6-6-6M12 19h8"/></svg>Console</div>
+            <div class="pnav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h6l2 2h10v10H3z"/></svg>Files</div>
+            <div class="pnav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 8h14v12H5zM8 4h8v4"/></svg>Marketplace</div>
+            <div class="pnav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/></svg>Options</div>
+          </aside>
+          <div class="prev-main">
+            <div class="prev-heading">
+              <div><strong style="display:block;font-size:12px">Server console</strong><small style="font-size:8px;color:#62708d">Output appears after Wings connects</small></div>
+              <span class="status s-neutral">No node</span>
+            </div>
+            <div class="con-prev">
+              <div><span class="ci">[AetherNode]</span> Phase 1 interface loaded.</div>
+              <div><span class="cw">[Wings]</span> No node connection configured.</div>
+              <div>[Server] No Minecraft process exists.</div>
+              <div><span class="cr">[Next]</span> Provision Linux, Docker, Pelican, Wings.</div>
+              <div>[Telemetry] CPU, RAM, TPS come from real process.</div>
+            </div>
+            <div class="prev-metrics">
+              <div class="prev-metric"><small>CPU</small><strong>No data</strong><div class="skel"></div></div>
+              <div class="prev-metric"><small>Memory</small><strong>No data</strong><div class="skel"></div></div>
+              <div class="prev-metric"><small>TPS</small><strong>No data</strong><div class="skel"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="stack-strip">
+    <div class="container stack-row">
+      <span class="stack-intro">Planned production stack</span>
+      <div class="stack-list">
+        <span class="stack-item"><span class="stack-icon"></span>Pelican</span>
+        <span class="stack-item"><span class="stack-icon"></span>Wings</span>
+        <span class="stack-item"><span class="stack-icon"></span>Docker</span>
+        <span class="stack-item"><span class="stack-icon"></span>Modrinth</span>
+        <span class="stack-item"><span class="stack-icon"></span>Paper</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="section" id="features">
+    <div class="container">
+      <div class="sh"><span class="eyebrow">Everything in one panel</span><h2>Powerful controls without the clutter.</h2><p>Live values only appear after the backend receives verified node telemetry.</p></div>
+      <div class="bento">
+        <article class="card fc large">
+          <span class="ficon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m4 17 6-6-6-6M12 19h8"/></svg></span>
+          <h3>Real-time server console</h3>
+          <p>Stream process logs through an authenticated WebSocket and send commands to the Minecraft process.</p>
+          <div class="mini-con">
+            <div><span class="mb">[Panel]</span> Waiting for Wings connection...</div>
+            <div><span class="mp">[Provision]</span> No node assigned yet.</div>
+            <div>[Console] Commands disabled until process is online.</div>
+            <div><span class="mg">[Security]</span> Ownership checked every command.</div>
+            <div class="mini-con-in">&gt; Input unlocks when server is online</div>
+          </div>
+        </article>
+        <article class="card fc">
+          <span class="ficon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v14H4zM8 9h8M8 13h5"/></svg></span>
+          <h3>Modrinth marketplace</h3>
+          <p>Search compatible plugins, mods and modpacks by Minecraft version and loader.</p>
+          <div class="mod-grid">
+            <span class="mod-tile"><span class="mod-logo"></span>Fabric API</span>
+            <span class="mod-tile"><span class="mod-logo"></span>EssentialsX</span>
+            <span class="mod-tile"><span class="mod-logo"></span>Lithium</span>
+          </div>
+        </article>
+        <article class="card fc">
+          <span class="ficon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h6l2 2h10v10H3z"/></svg></span>
+          <h3>Secure file manager</h3>
+          <p>Edit configurations, upload files and manage worlds without leaving the assigned server directory.</p>
+          <div class="file-tree"><div><span>▾</span> /server</div><div>&nbsp;&nbsp;<span>▸</span> plugins</div><div>&nbsp;&nbsp;<span>▸</span> world</div><div>&nbsp;&nbsp; server.properties</div></div>
+        </article>
+        <article class="card fc">
+          <span class="ficon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></span>
+          <h3>Measured performance</h3>
+          <p>CPU, memory, disk, TPS and MSPT values come from the real process, never from placeholders.</p>
+        </article>
+        <article class="card fc">
+          <span class="ficon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a9 9 0 1 0 9 9M12 7v5l3 2"/></svg></span>
+          <h3>Sleep and wake-up</h3>
+          <p>Stop an empty server after eight hours while preserving its world, plugins and configuration.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background:rgba(10,14,26,.7)">
+    <div class="container">
+      <div class="sh center"><span class="eyebrow">No fake backend</span><h2>The path from browser to Minecraft.</h2><p>Every layer must pass a health check before a server is marked online.</p></div>
+      <div class="arch">
+        <div class="anode"><span class="aicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg></span><strong>Website</strong><small>Account and server controls</small></div>
+        <div class="anode"><span class="aicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 4 7v5c0 5 3 8 8 9 5-1 8-4 8-9V7z"/></svg></span><strong>Backend API</strong><small>Auth, quotas and ownership</small></div>
+        <div class="anode"><span class="aicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h5"/></svg></span><strong>Pelican</strong><small>Game-server orchestration</small></div>
+        <div class="anode"><span class="aicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 16V8l7-4 7 4v8l-7 4z"/><path d="m5 8 7 4 7-4M12 12v8"/></svg></span><strong>Wings</strong><small>Node agent and files</small></div>
+        <div class="anode"><span class="aicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="3"/></svg></span><strong>Docker</strong><small>Isolated resource limits</small></div>
+        <div class="anode"><span class="aicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M9 8h6M9 12h6"/></svg></span><strong>Minecraft</strong><small>Actual Java server process</small></div>
+      </div>
+      <div class="arch-note">Completion gate: a server created on the website must be joinable from a Minecraft Java Edition client before Phase 2 is accepted.</div>
+    </div>
+  </section>
+
+  <section class="section" id="marketplace">
+    <div class="container mkt-layout">
+      <div>
+        <span class="eyebrow">Modrinth integration</span>
+        <h2 style="font-size:clamp(32px,4vw,48px);letter-spacing:-.05em;margin:13px 0">Install the right project, not just any JAR.</h2>
+        <p class="muted" style="line-height:1.7">Results are filtered against the server's version, software and loader. Installation stays disabled when compatibility cannot be confirmed.</p>
+        <div class="mkt-pts">
+          <div class="mkt-pt"><span class="check">✓</span><span>Plugins go into the correct directory for compatible server software.</span></div>
+          <div class="mkt-pt"><span class="check">✓</span><span>Fabric, Forge and NeoForge projects are matched against loader and game version.</span></div>
+          <div class="mkt-pt"><span class="check">✓</span><span>Dependencies, hashes and download failures are reported, never silently ignored.</span></div>
+        </div>
+      </div>
+      <div class="card mkt-win">
+        <div class="mkt-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Search plugins, mods and modpacks</div>
+        <div class="mkt-cards">
+          <article class="mkt-card"><div class="mkt-top"><span class="plogo">FA</span><div><h4>Fabric API</h4><p>Core loader library</p></div></div><div class="tag-row"><span class="tag">Fabric</span><span class="tag">Library</span></div></article>
+          <article class="mkt-card"><div class="mkt-top"><span class="plogo" style="background:linear-gradient(135deg,#a981ff,#5637d7)">LP</span><div><h4>LuckPerms</h4><p>Permissions</p></div></div><div class="tag-row"><span class="tag">Plugin</span></div></article>
+          <article class="mkt-card"><div class="mkt-top"><span class="plogo" style="background:linear-gradient(135deg,#4ea7ff,#235dc3)">LI</span><div><h4>Lithium</h4><p>Optimization</p></div></div><div class="tag-row"><span class="tag">Fabric</span></div></article>
+          <article class="mkt-card"><div class="mkt-top"><span class="plogo" style="background:linear-gradient(135deg,#ffb04a,#d84c27)">EX</span><div><h4>EssentialsX</h4><p>Server commands</p></div></div><div class="tag-row"><span class="tag">Paper</span></div></article>
+        </div>
+        <p class="tiny muted" style="margin:12px 2px 0">Metadata and downloads via the Modrinth API with attribution.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="plan" style="background:rgba(10,14,26,.72)">
+    <div class="container plan-wrap">
+      <div class="plan-copy">
+        <span class="eyebrow">Capacity-aware free plan</span>
+        <h2>Resources are granted only when they exist.</h2>
+        <p>The target allocation is shown before creation, but the backend rejects a request when no node has enough safe capacity.</p>
+        <div class="sw-list"><span class="sw-pill">Paper</span><span class="sw-pill">Purpur</span><span class="sw-pill">Spigot</span><span class="sw-pill">Vanilla</span><span class="sw-pill">Fabric</span><span class="sw-pill">Forge</span><span class="sw-pill">NeoForge</span></div>
+      </div>
+      <article class="card plan-card">
+        <div class="plan-top"><div><h3>Free server</h3><p>Subject to verified node capacity</p></div><div class="price">$0 <small>/ month</small></div></div>
+        <div class="res-grid">
+          <div class="res"><strong>8 GB</strong><span>Target RAM</span></div>
+          <div class="res"><strong>Safe</strong><span>CPU quota</span></div>
+          <div class="res"><strong>10 GB</strong><span>Storage</span></div>
+          <div class="res"><strong>2</strong><span>Backups</span></div>
+        </div>
+        <button class="btn btn-primary btn-block" data-wizard>Prepare a server request</button>
+        <div class="cap-warn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 2 21h20zM12 9v5M12 18h.01"/></svg>
+          <span>8 GB cannot be guaranteed until the production node is provisioned and measured. Minecraft's normal tick-rate ceiling is 20 TPS, so the realistic target is a stable 20 TPS under a defined workload.</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="container faq-wrap">
+      <div class="sh center"><span class="eyebrow">Straight answers</span><h2>No hidden assumptions.</h2></div>
+      <div class="faq">
+        <div class="faq-item"><button class="faq-btn">Can this create a playable server right now?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button><div class="faq-ans"><p>Not yet. This is Phase 1: the website and panel interface. A playable server requires Phase 2: a Linux node, Docker, Pelican Panel, Wings, public networking and a Java Minecraft process.</p></div></div>
+        <div class="faq-item"><button class="faq-btn">Can a Minecraft server average more than 20 TPS?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button><div class="faq-ans"><p>No. Normal Minecraft server simulation is capped at 20 TPS. The correct goal is to maintain 20 TPS with MSPT below 50 ms during the agreed player and plugin workload.</p></div></div>
+        <div class="faq-item"><button class="faq-btn">Is eight gigabytes of free RAM guaranteed?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button><div class="faq-ans"><p>No resource is promised until the node reports enough unreserved RAM, CPU and disk. The OS, Pelican, Wings, database and safety margin are accounted for first.</p></div></div>
+        <div class="faq-item"><button class="faq-btn">How do friends join?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button><div class="faq-ans"><p>Wings assigns a real public IP and port to the server container. After the Minecraft process reports ready, that address is shown in the panel and can be shared with Java Edition players.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container" style="padding-bottom:100px">
+    <div class="cta-band">
+      <h2>Build the server behind the panel.</h2>
+      <p>The next milestone is a verified remote node running Pelican Wings and Docker.</p>
+      <div class="cta-actions">
+        <a class="btn btn-primary" href="#page:Dashboard">Open dashboard preview</a>
+        <a class="btn btn-ghost" href="#page:Panel">Inspect the panel</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- LOGIN -->
+<main class="page" data-page="Login">
+  <section class="auth-page">
+    <div class="auth-art"><div class="auth-cube"></div><div class="auth-art-copy"><span class="eyebrow">Secure control</span><h2>Manage your server from any browser.</h2><p>Console, files, backups and marketplace from one account.</p></div></div>
+    <div class="auth-side">
+      <form class="auth-box" id="loginForm" novalidate>
+        <span class="eyebrow">Welcome back</span>
+        <h1>Sign in to AetherNode</h1>
+        <p class="muted">Phase 1 validates this form locally. No session is created yet.</p>
+        <div class="field"><label for="lEmail">Email address</label><input class="input" id="lEmail" type="email" placeholder="you@example.com" required></div>
+        <div class="field"><label for="lPass">Password</label><input class="input" id="lPass" type="password" placeholder="At least 8 characters" minlength="8" required></div>
+        <div class="form-line"><label class="checkbox"><input type="checkbox"> Keep me signed in</label><a class="text-link" href="#" id="forgotLink">Forgot password?</a></div>
+        <button class="btn btn-primary btn-block" type="submit">Sign in</button>
+        <div class="form-msg" id="loginMsg" role="status"></div>
+        <p class="auth-switch">New here? <a class="text-link" href="#page:Register">Create an account</a></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<!-- REGISTER -->
+<main class="page" data-page="Register">
+  <section class="auth-page">
+    <div class="auth-art"><div class="auth-cube"></div><div class="auth-art-copy"><span class="eyebrow">First real milestone</span><h2>Create, start and join from Minecraft.</h2><p>Your account owns its servers, allocations, backups and marketplace operations.</p></div></div>
+    <div class="auth-side">
+      <form class="auth-box" id="regForm" novalidate>
+        <span class="eyebrow">Create an account</span>
+        <h1>Start your server request</h1>
+        <p class="muted">Registration is local-only during Phase 1. No personal data is stored.</p>
+        <div class="field-row">
+          <div class="field"><label for="rName">Display name</label><input class="input" id="rName" type="text" placeholder="Player name" required></div>
+          <div class="field"><label for="rUser">Minecraft username</label><input class="input" id="rUser" type="text" placeholder="Optional"></div>
+        </div>
+        <div class="field"><label for="rEmail">Email address</label><input class="input" id="rEmail" type="email" placeholder="you@example.com" required></div>
+        <div class="field"><label for="rPass">Password</label><input class="input" id="rPass" type="password" placeholder="12 or more characters recommended" minlength="8" required><div class="pw-meter"><span id="pwBar"></span></div></div>
+        <label class="checkbox" style="font-size:10px"><input id="termsChk" type="checkbox" required> I accept the terms and understand resources depend on node capacity.</label>
+        <p class="legal">Email verification, rate limiting, password hashing and sessions activate after the authentication backend is deployed.</p>
+        <button class="btn btn-primary btn-block" type="submit">Validate registration</button>
+        <div class="form-msg" id="regMsg" role="status"></div>
+        <p class="auth-switch">Already have an account? <a class="text-link" href="#page:Login">Sign in</a></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<!-- DASHBOARD -->
+<main class="page" data-page="Dashboard">
+  <div class="app-shell">
+    <aside class="app-sidebar">
+      <div class="side-brand"><a class="logo" href="#page:Home"><span class="logo-mark"></span><span class="brand">Aether<span>Node</span></span></a></div>
+      <span class="side-label">Workspace</span>
+      <nav class="side-nav">
+        <a class="active" href="#page:Dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="18" height="7"/></svg>Dashboard</a>
+        <a href="#page:Panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="6" rx="2"/><rect x="4" y="14" width="16" height="6" rx="2"/></svg>Servers</a>
+        <a href="#page:Panel" data-op="marketplace"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 8h14v12H5zM8 4h8v4"/></svg>Marketplace</a>
+      </nav>
+      <div class="side-user"><div class="user-row"><span class="avatar">GU</span><div><strong>Guest preview</strong><small>No session</small></div></div></div>
+    </aside>
+    <section class="app-content">
+      <header class="app-topbar">
+        <div class="app-title"><h1>Dashboard</h1><p>Infrastructure and server overview</p></div>
+        <div class="app-actions">
+          <button class="icon-btn" data-toast="Notifications activate after authentication is connected."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></button>
+          <button class="btn btn-primary btn-sm" data-wizard>Create server</button>
+        </div>
+      </header>
+      <div class="app-main">
+        <div class="notice"><div class="notice-copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18"><path d="M12 3 2 21h20zM12 9v5M12 18h.01"/></svg><div><strong>Remote infrastructure not connected</strong>No server will be marked online until Pelican, Wings, Docker and a Minecraft process have all passed health checks.</div></div><a class="btn btn-ghost btn-sm" href="#page:Home">View architecture</a></div>
+        <div class="db-heading"><div><h2>Good to see you.</h2><p>No invented usage data is shown here.</p></div><button class="btn btn-primary" data-wizard>Create your first server</button></div>
+        <div class="stat-grid">
+          <article class="stat-card"><div class="stat-top"><span>Active servers</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16"><rect x="4" y="4" width="16" height="6" rx="2"/><rect x="4" y="14" width="16" height="6" rx="2"/></svg></div><strong>0</strong><small>No Pelican servers provisioned</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Allocated RAM</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16"><rect x="6" y="5" width="12" height="14" rx="2"/></svg></div><strong>0 GB</strong><small>Waiting for a verified node</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Connected players</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-4 2-7 6-7s6 3 6 7"/></svg></div><strong>0</strong><small>No running Minecraft process</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Node health</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg></div><strong>Not connected</strong><small>Telemetry unavailable</small></article>
+        </div>
+        <div class="db-grid">
+          <article class="dash-card">
+            <div class="dc-head"><h3>Your servers</h3><span class="status s-neutral">0 servers</span></div>
+            <div class="empty-state"><div><span class="e-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24"><rect x="4" y="4" width="16" height="6" rx="2"/><rect x="4" y="14" width="16" height="6" rx="2"/></svg></span><h4>No servers yet</h4><p>Prepare a request now. Provisioning is locked until Phase 2 infrastructure is online.</p><button class="btn btn-primary btn-sm" data-wizard>Prepare request</button></div></div>
+          </article>
+          <article class="dash-card">
+            <div class="dc-head"><h3>Recent activity</h3><span class="tiny muted">Frontend only</span></div>
+            <div class="act-list">
+              <div class="act-item"><span class="act-dot"></span><div><strong>No infrastructure events</strong><p>Installation, power and backup events appear here.</p></div></div>
+              <div class="act-item"><span class="act-dot"></span><div><strong>No marketplace operations</strong><p>Install results recorded from real background jobs.</p></div></div>
+              <div class="act-item"><span class="act-dot"></span><div><strong>No node telemetry</strong><p>CPU, RAM, disk and network values unavailable.</p></div></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- PANEL -->
+<main class="page" data-page="Panel">
+  <div class="app-shell">
+    <aside class="app-sidebar">
+      <div class="side-brand"><a class="logo" href="#page:Home"><span class="logo-mark"></span><span class="brand">Aether<span>Node</span></span></a></div>
+      <span class="side-label">Server management</span>
+      <nav class="side-nav" id="panelNav">
+        <button class="ptab active" data-tab="overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="18" height="7"/></svg>Overview</button>
+        <button class="ptab" data-tab="console"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16"><path d="m4 17 6-6-6-6M12 19h8"/></svg>Console</button>
+        <button class="ptab" data-tab="files"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16"><path d="M3 7h6l2 2h10v10H3z"/></svg>Files</button>
+        <button class="ptab" data-tab="marketplace"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16"><path d="M5 8h14v12H5zM8 4h8v4"/></svg>Marketplace</button>
+        <button class="ptab" data-tab="options"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16"><circle cx="12" cy="12" r="3"/><path d="M19 12h2M3 12h2M12 3v2M12 19v2"/></svg>Options</button>
+        <button class="ptab" data-tab="backups"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16"><path d="M5 8h14v12H5zM8 4h8v4"/></svg>Backups</button>
+        <button class="ptab" data-tab="startup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16"><path d="m8 5 10 7-10 7z"/></svg>Startup</button>
+      </nav>
+      <div class="side-user"><div class="user-row"><span class="avatar">GU</span><div><strong>Guest preview</strong><small>No ownership record</small></div></div></div>
+    </aside>
+    <section class="app-content">
+      <header class="app-topbar">
+        <div class="app-title"><h1>Server panel</h1><p>Management interface preview</p></div>
+        <div class="app-actions"><a class="btn btn-ghost btn-sm" href="#page:Dashboard">Back to dashboard</a></div>
+      </header>
+      <div class="app-main">
+        <div class="srv-summary">
+          <div class="srv-id"><span class="srv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="21"><rect x="4" y="4" width="16" height="6" rx="2"/><rect x="4" y="14" width="16" height="6" rx="2"/></svg></span><div><h2>Unprovisioned server</h2><p>No Pelican ID · No IP · No process</p></div><span class="status s-neutral">Not created</span></div>
+          <div class="srv-ctrl"><button class="btn btn-soft btn-sm" disabled>Start</button><button class="btn btn-ghost btn-sm" disabled>Restart</button><button class="btn btn-danger btn-sm" disabled>Stop</button><button class="btn btn-primary btn-sm" data-wizard>Prepare request</button></div>
+        </div>
+        <div class="notice"><div class="notice-copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18"><path d="M12 3 2 21h20zM12 9v5M12 18h.01"/></svg><div><strong>Frontend preview only</strong>Power actions and commands stay disabled until a real server is provisioned and ownership is verified.</div></div></div>
+
+        <!-- OVERVIEW -->
+        <section class="pview active" data-view="overview">
+          <div class="panel-layout">
+            <article class="dash-card"><div class="dc-head"><h3>Performance</h3><span class="tiny muted">No data source</span></div><div class="empty-chart"><div class="empty-chart-msg">Live TPS, MSPT, CPU and memory charts appear after Wings reports telemetry.</div></div></article>
+            <aside class="tele">
+              <article class="tele-card"><h3>Server health</h3><div class="tele-row"><span>Status</span><strong>Not created</strong></div><div class="tele-row"><span>TPS</span><strong>No data</strong></div><div class="tele-row"><span>MSPT</span><strong>No data</strong></div><div class="tele-row"><span>Players</span><strong>No data</strong></div></article>
+              <article class="tele-card"><h3>Connection</h3><div class="addr-box"><small>Server address</small><code>Assigned after installation</code></div></article>
+            </aside>
+          </div>
+        </section>
+
+        <!-- CONSOLE -->
+        <section class="pview" data-view="console">
+          <div class="panel-layout">
+            <article class="card con-card"><div class="card-bar"><h3>Live console</h3><span class="status s-neutral">Disconnected</span></div><div class="console"><div><span class="cs">[AetherNode]</span> Console interface initialized.</div><div><span class="cw2">[Wings]</span> No node connection configured.</div><div>[Minecraft] No Java server process exists.</div><div>[Security] Command input locked until process is online.</div><div><span class="cg">[Required]</span> Create and join a real server before this milestone passes.</div></div><div class="con-in"><input class="input" disabled placeholder="Commands unlock when the server process is online"><button class="btn btn-primary" disabled>Send</button></div></article>
+            <aside class="tele">
+              <article class="tele-card"><h3>Performance</h3><div class="tele-row"><span>CPU</span><strong>No data</strong></div><div class="meter"><span></span></div><div class="tele-row"><span>Memory</span><strong>No data</strong></div><div class="meter"><span></span></div><div class="tele-row"><span>Disk</span><strong>No data</strong></div><div class="meter"><span></span></div></article>
+              <article class="tele-card"><h3>Network</h3><div class="tele-row"><span>Uptime</span><strong>Not started</strong></div><div class="tele-row"><span>Inbound</span><strong>No data</strong></div><div class="tele-row"><span>Outbound</span><strong>No data</strong></div></article>
+            </aside>
+          </div>
+        </section>
+
+        <!-- FILES -->
+        <section class="pview" data-view="files">
+          <article class="dash-card">
+            <div class="file-toolbar"><div class="breadcrumb"><span>Server</span><span>/</span><strong>root</strong></div><div style="display:flex;gap:7px"><button class="btn btn-ghost btn-sm" disabled>New folder</button><button class="btn btn-primary btn-sm" disabled>Upload</button></div></div>
+            <table class="file-table"><thead><tr><th>Name</th><th>Size</th><th>Modified</th></tr></thead><tbody><tr><td colspan="3"><div class="empty-state" style="min-height:210px"><div><span class="e-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22"><path d="M3 7h6l2 2h10v10H3z"/></svg></span><h4>No server filesystem</h4><p>Files load through Wings after a real server installation creates the data directory.</p></div></div></td></tr></tbody></table>
+          </article>
+        </section>
+
+        <!-- MARKETPLACE -->
+        <section class="pview" data-view="marketplace">
+          <article class="dash-card">
+            <div class="mkt-toolbar"><div><h3 style="margin-bottom:4px">Modrinth marketplace</h3><p class="tiny muted" style="margin:0">Preview catalogue. Install actions require a compatible server.</p></div><input class="input" id="mktSearch" style="max-width:270px;height:38px" placeholder="Search projects"></div>
+            <div class="mkt-panel-grid" id="projGrid">
+              <article class="proj-card" data-p="Fabric API library fabric"><div class="proj-head"><span class="plogo">FA</span><div><h4>Fabric API</h4><span class="tiny muted">Library</span></div></div><p>Common hooks for Fabric projects.</p><div class="proj-meta"><span class="tag">Fabric</span><span class="tag">Library</span></div><button class="btn btn-ghost btn-sm" disabled>Select a Fabric server</button></article>
+              <article class="proj-card" data-p="Lithium optimization fabric"><div class="proj-head"><span class="plogo" style="background:linear-gradient(135deg,#458fff,#234ec5)">LI</span><div><h4>Lithium</h4><span class="tiny muted">Optimization</span></div></div><p>Server-side game-logic optimization.</p><div class="proj-meta"><span class="tag">Fabric</span><span class="tag">Optimization</span></div><button class="btn btn-ghost btn-sm" disabled>Select a compatible server</button></article>
+              <article class="proj-card" data-p="LuckPerms permissions plugin paper"><div class="proj-head"><span class="plogo" style="background:linear-gradient(135deg,#9f79ff,#5935cc)">LP</span><div><h4>LuckPerms</h4><span class="tiny muted">Permissions</span></div></div><p>Permission management for server platforms.</p><div class="proj-meta"><span class="tag">Paper</span><span class="tag">Plugin</span></div><button class="btn btn-ghost btn-sm" disabled>Select a compatible server</button></article>
+              <article class="proj-card" data-p="EssentialsX commands plugin paper"><div class="proj-head"><span class="plogo" style="background:linear-gradient(135deg,#ffad41,#d45327)">EX</span><div><h4>EssentialsX</h4><span class="tiny muted">Plugin</span></div></div><p>Admin and player commands.</p><div class="proj-meta"><span class="tag">Paper</span><span class="tag">Plugin</span></div><button class="btn btn-ghost btn-sm" disabled>Select a compatible server</button></article>
+              <article class="proj-card" data-p="Create technology mod forge neoforge"><div class="proj-head"><span class="plogo" style="background:linear-gradient(135deg,#c5a468,#6f5132)">CR</span><div><h4>Create</h4><span class="tiny muted">Technology mod</span></div></div><p>Mechanical automation for Forge and NeoForge.</p><div class="proj-meta"><span class="tag">Forge</span><span class="tag">NeoForge</span></div><button class="btn btn-ghost btn-sm" disabled>Select a compatible server</button></article>
+              <article class="proj-card" data-p="spark profiler performance plugin mod"><div class="proj-head"><span class="plogo" style="background:linear-gradient(135deg,#f9d14c,#ef6e2e)">SP</span><div><h4>spark</h4><span class="tiny muted">Profiler</span></div></div><p>Diagnose tick, CPU and memory performance.</p><div class="proj-meta"><span class="tag">Profiler</span><span class="tag">Server</span></div><button class="btn btn-ghost btn-sm" disabled>Select a compatible server</button></article>
+            </div>
+          </article>
+        </section>
+
+        <!-- OPTIONS -->
+        <section class="pview" data-view="options">
+          <article class="dash-card">
+            <div class="dc-head"><h3>Server options</h3><span class="tiny muted">Disabled until provisioning</span></div>
+            <div class="pf">
+              <div class="field"><label>Server name</label><input class="input" disabled placeholder="No server selected"></div>
+              <div class="field"><label>Maximum players</label><input class="input" disabled placeholder="No value"></div>
+              <div class="field wide"><label>Message of the day</label><input class="input" disabled placeholder="No server configuration"></div>
+              <div class="field"><label>Gamemode</label><select class="input" disabled><option>Unavailable</option></select></div>
+              <div class="field"><label>Difficulty</label><select class="input" disabled><option>Unavailable</option></select></div>
+              <div class="field"><label>View distance</label><input class="input" disabled placeholder="No value"></div>
+            </div>
+            <div class="sn">Changes are validated server-side. The panel will clearly mark settings that require a restart.</div>
+          </article>
+        </section>
+
+        <!-- BACKUPS -->
+        <section class="pview" data-view="backups">
+          <article class="dash-card">
+            <div class="dc-head"><div><h3 style="margin-bottom:4px">Backup slots</h3><p class="tiny muted" style="margin:0">Free-plan target: two successful backups.</p></div><button class="btn btn-primary btn-sm" disabled>Create backup</button></div>
+            <div class="bk-slots">
+              <div class="bk-slot"><div><span class="e-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22"><path d="M5 8h14v12H5zM8 4h8v4"/></svg></span><h4>Slot 1 unavailable</h4><p>Create a server before backing it up.</p></div></div>
+              <div class="bk-slot"><div><span class="e-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22"><path d="M5 8h14v12H5zM8 4h8v4"/></svg></span><h4>Slot 2 unavailable</h4><p>Failed backups will not occupy this slot.</p></div></div>
+            </div>
+          </article>
+        </section>
+
+        <!-- STARTUP -->
+        <section class="pview" data-view="startup">
+          <article class="dash-card">
+            <div class="dc-head"><h3>Startup configuration</h3><span class="tiny muted">Read-only preview</span></div>
+            <div class="st-list">
+              <div class="st-row"><small>Server software</small><code>Selected during server creation</code></div>
+              <div class="st-row"><small>Minecraft version</small><code>Selected during server creation</code></div>
+              <div class="st-row"><small>Java runtime</small><code>Chosen from the version compatibility policy</code></div>
+              <div class="st-row"><small>Startup command</small><code>Generated by the Pelican egg; arbitrary host commands are blocked</code></div>
+              <div class="st-row"><small>Memory allocation</small><code>Applied only after node-capacity validation</code></div>
+            </div>
+          </article>
+        </section>
+
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="footer" id="siteFooter">
+  <div class="container">
+    <div class="footer-grid">
+      <div><a class="logo" href="#page:Home"><span class="logo-mark"></span><span class="brand">Aether<span>Node</span></span></a><p class="footer-copy">A capacity-aware Minecraft hosting interface designed to connect to Pelican, Wings, Docker and real remote nodes.</p></div>
+      <div><h4>Platform</h4><div class="footer-links"><a href="#page:Home">Features</a><a href="#page:Panel">Panel</a><a href="#page:Dashboard">Dashboard</a></div></div>
+      <div><h4>Server tools</h4><div class="footer-links"><a href="#page:Panel">Console</a><a href="#page:Panel">Files</a><a href="#page:Panel">Modrinth</a></div></div>
+      <div><h4>Account</h4><div class="footer-links"><a href="#page:Login">Sign in</a><a href="#page:Register">Register</a></div></div>
+    </div>
+    <div class="footer-bottom"><span>Phase 1 frontend · No production service is claimed.</span><span>Minecraft is a trademark of Microsoft. AetherNode is not affiliated with Mojang.</span></div>
+  </div>
+</footer>
+
+<!-- WIZARD MODAL -->
+<div class="modal-bg" id="wizardModal" role="dialog" aria-modal="true" aria-labelledby="wizTitle">
+  <div class="modal">
+    <div class="modal-head"><h2 id="wizTitle">Prepare a server request</h2><button class="close-btn" id="closeWiz" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+    <div class="modal-body">
+      <div class="stepper"><span class="sdot active">1</span><span class="sline"></span><span class="sdot">2</span><span class="sline"></span><span class="sdot">3</span></div>
+      <section class="wstep active" data-ws="1">
+        <h3>Choose server software</h3>
+        <p>Compatibility rules control which plugins, mods and Java runtime are used.</p>
+        <div class="sw-opts">
+          <div class="sw-opt"><input id="sPaper" name="sw" value="Paper" type="radio" checked><label for="sPaper"><strong>Paper</strong><small>Plugins · Optimized</small></label></div>
+          <div class="sw-opt"><input id="sPurpur" name="sw" value="Purpur" type="radio"><label for="sPurpur"><strong>Purpur</strong><small>Plugins · Customizable</small></label></div>
+          <div class="sw-opt"><input id="sVanilla" name="sw" value="Vanilla" type="radio"><label for="sVanilla"><strong>Vanilla</strong><small>Official</small></label></div>
+          <div class="sw-opt"><input id="sFabric" name="sw" value="Fabric" type="radio"><label for="sFabric"><strong>Fabric</strong><small>Lightweight mods</small></label></div>
+          <div class="sw-opt"><input id="sForge" name="sw" value="Forge" type="radio"><label for="sForge"><strong>Forge</strong><small>Large mod ecosystem</small></label></div>
+          <div class="sw-opt"><input id="sNeo" name="sw" value="NeoForge" type="radio"><label for="sNeo"><strong>NeoForge</strong><small>Modern loader</small></label></div>
+        </div>
+      </section>
+      <section class="wstep" data-ws="2">
+        <h3>Name and version</h3>
+        <p>Supported versions will come from the selected server software source after Phase 2.</p>
+        <div class="field"><label for="wName">Server name</label><input class="input" id="wName" maxlength="40" placeholder="My Minecraft world"></div>
+        <div class="field"><label for="wVer">Minecraft version</label><select class="input" id="wVer"><option value="1.21.1">1.21.1</option><option value="1.20.6">1.20.6</option><option value="1.20.4">1.20.4</option><option value="1.20.1">1.20.1</option><option value="1.19.2">1.19.2</option></select></div>
+      </section>
+      <section class="wstep" data-ws="3">
+        <h3>Review target allocation</h3>
+        <p>The backend still verifies account quota, node capacity, port availability and software compatibility.</p>
+        <div class="wr-list">
+          <div class="wr-row"><span>Server name</span><strong id="rvName">My Minecraft world</strong></div>
+          <div class="wr-row"><span>Software</span><strong id="rvSW">Paper</strong></div>
+          <div class="wr-row"><span>Version</span><strong id="rvVer">1.21.1</strong></div>
+          <div class="wr-row"><span>RAM target</span><strong>8 GB, capacity required</strong></div>
+          <div class="wr-row"><span>Storage target</span><strong>10 GB</strong></div>
+          <div class="wr-row"><span>Backups</span><strong>2 slots</strong></div>
+        </div>
+        <div class="prep-msg" id="prepMsg">Request validated in the frontend. No Minecraft server was created because Pelican, Wings and a remote node are not yet connected. Phase 2 must be completed before this action can provision anything.</div>
+      </section>
+    </div>
+    <div class="modal-foot"><button class="btn btn-ghost" id="wizBack" disabled>Back</button><button class="btn btn-primary" id="wizNext">Continue</button></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var $ = function(s){return document.querySelector(s)};
+  var $$ = function(s){return Array.from(document.querySelectorAll(s))};
+
+  // PAGE ROUTER
+  var pages = $$('.page');
+  var footer = $('#siteFooter');
+  var siteNav = $('#siteNav');
+  var pendingHS = null, pendingPanel = null;
+
+  function showPage(name){
+    pages.forEach(function(p){ p.classList.toggle('active', p.dataset.page === name); });
+    footer.style.display = name === 'Home' ? 'block' : 'none';
+    siteNav.style.display = (name === 'Dashboard' || name === 'Panel') ? 'none' : 'block';
+    siteNav.classList.remove('mopen');
+    $('#mobToggle').setAttribute('aria-expanded','false');
+    window.scrollTo(0,0);
+    if(name === 'Home' && pendingHS){
+      var target = document.getElementById(pendingHS);
+      pendingHS = null;
+      if(target) setTimeout(function(){ target.scrollIntoView({behavior:'smooth'}); },60);
+    }
+    if(name === 'Panel' && pendingPanel){
+      activateTab(pendingPanel);
+      pendingPanel = null;
+    }
+  }
+
+  function route(){
+    var hash = location.hash;
+    var name = hash.startsWith('#page:') ? decodeURIComponent(hash.slice(6)) : 'Home';
+    var exists = pages.some(function(p){ return p.dataset.page === name; });
+    showPage(exists ? name : 'Home');
+  }
+
+  window.addEventListener('hashchange', route);
+  route();
+
+  // MOBILE NAV
+  $('#mobToggle').addEventListener('click', function(){
+    var open = siteNav.classList.toggle('mopen');
+    this.setAttribute('aria-expanded', String(open));
+  });
+
+  // HOME SECTION LINKS
+  $$('[data-hs]').forEach(function(el){
+    el.addEventListener('click', function(e){
+      e.preventDefault();
+      pendingHS = el.dataset.hs;
+      if(location.hash === '#page:Home' || !location.hash){
+        var target = document.getElementById(pendingHS);
+        pendingHS = null;
+        if(target) target.scrollIntoView({behavior:'smooth'});
+      } else {
+        location.hash = '#page:Home';
+      }
+    });
+  });
+
+  // OPEN PANEL ON SPECIFIC TAB
+  $$('[data-op]').forEach(function(el){
+    el.addEventListener('click', function(){ pendingPanel = el.dataset.op; });
+  });
+
+  // PANEL TABS
+  function activateTab(name){
+    $$('.ptab').forEach(function(t){ t.classList.toggle('active', t.dataset.tab === name); });
+    $$('.pview').forEach(function(v){ v.classList.toggle('active', v.dataset.view === name); });
+  }
+  $$('.ptab').forEach(function(t){
+    t.addEventListener('click', function(){ activateTab(t.dataset.tab); });
+  });
+
+  // FAQ
+  $$('.faq-btn').forEach(function(b){
+    b.addEventListener('click', function(){ b.parentElement.classList.toggle('open'); });
+  });
+
+  // TOAST
+  var toastEl = $('#toast'), toastTimer;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 3200);
+  }
+  $$('[data-toast]').forEach(function(el){
+    el.addEventListener('click', function(){ toast(el.dataset.toast); });
+  });
+
+  // FORGOT PASSWORD
+  var fl = $('#forgotLink');
+  if(fl) fl.addEventListener('click', function(e){ e.preventDefault(); toast('Password reset activates after the authentication service is deployed.'); });
+
+  // LOGIN FORM
+  var loginForm = $('#loginForm');
+  if(loginForm) loginForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var m = $('#loginMsg');
+    m.textContent = loginForm.checkValidity()
+      ? 'Form validation passed. No login request was sent because the authentication backend is not connected.'
+      : 'Enter a valid email address and a password of at least eight characters.';
+    m.classList.add('show');
+  });
+
+  // REGISTER FORM
+  var regForm = $('#regForm'), pwInput = $('#rPass'), pwBar = $('#pwBar');
+  if(pwInput && pwBar) pwInput.addEventListener('input', function(){
+    var v = pwInput.value, s = 0;
+    if(v.length >= 8) s++;
+    if(v.length >= 12) s++;
+    if(/[A-Z]/.test(v) && /[a-z]/.test(v)) s++;
+    if(/\d/.test(v) && /[^A-Za-z0-9]/.test(v)) s++;
+    pwBar.style.width = ['0%','25%','50%','75%','100%'][s];
+    pwBar.style.background = ['#fb7185','#fb7185','#fbbf24','#60a5fa','#34d399'][s];
+  });
+  if(regForm) regForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var m = $('#regMsg');
+    m.textContent = regForm.checkValidity()
+      ? 'Validation passed. No account was created because the authentication backend is not connected yet.'
+      : 'Fill in your display name, a valid email, a password of 8+ characters and accept the terms.';
+    m.classList.add('show');
+  });
+
+  // MARKETPLACE SEARCH
+  var mktSearch = $('#mktSearch');
+  if(mktSearch) mktSearch.addEventListener('input', function(){
+    var q = mktSearch.value.toLowerCase().trim();
+    $$('.proj-card').forEach(function(c){ c.classList.toggle('hidden', q !== '' && !c.dataset.p.toLowerCase().includes(q)); });
+  });
+
+  // WIZARD
+  var modal = $('#wizardModal'), wizBack = $('#wizBack'), wizNext = $('#wizNext'), prepMsg = $('#prepMsg');
+  var step = 1;
+
+  function showStep(){
+    $$('.wstep').forEach(function(s){ s.classList.toggle('active', +s.dataset.ws === step); });
+    $$('.sdot').forEach(function(d,i){ d.classList.toggle('active', i < step); });
+    wizBack.disabled = step === 1;
+    wizNext.textContent = step === 3 ? 'Validate request' : 'Continue';
+    wizNext.disabled = false;
+    if(step === 3){
+      var nameVal = ($('#wName') && $('#wName').value.trim()) || 'My Minecraft world';
+      var swVal = (document.querySelector('input[name="sw"]:checked') || {value:'Paper'}).value;
+      var verVal = $('#wVer') ? $('#wVer').value : '1.21.1';
+      if($('#rvName')) $('#rvName').textContent = nameVal;
+      if($('#rvSW')) $('#rvSW').textContent = swVal;
+      if($('#rvVer')) $('#rvVer').textContent = verVal;
+    }
+  }
+
+  function openWizard(){ step = 1; if(prepMsg) prepMsg.classList.remove('show'); showStep(); modal.classList.add('open'); }
+  function closeWizard(){ modal.classList.remove('open'); }
+
+  $$('[data-wizard]').forEach(function(el){ el.addEventListener('click', function(e){ e.preventDefault(); openWizard(); }); });
+  if($('#closeWiz')) $('#closeWiz').addEventListener('click', closeWizard);
+  if(modal) modal.addEventListener('click', function(e){ if(e.target === modal) closeWizard(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeWizard(); });
+
+  if(wizBack) wizBack.addEventListener('click', function(){
+    if(step > 1){ step--; if(prepMsg) prepMsg.classList.remove('show'); showStep(); }
+  });
+  if(wizNext) wizNext.addEventListener('click', function(){
+    if(step < 3){ step++; showStep(); }
+    else { if(prepMsg) prepMsg.classList.add('show'); wizNext.disabled = true; }
+  });
+
+})();
+</script>
+</body>
+</html>
